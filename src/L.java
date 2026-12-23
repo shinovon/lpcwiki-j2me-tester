@@ -44,7 +44,6 @@ public class L extends MIDlet implements CommandListener {
 		
 		Form form = new Form("j2me-tester2 v" + getAppProperty("MIDlet-Version"));
 		form.addCommand(new Command("Exit", Command.EXIT, 0));
-//		form.addCommand(new Command("Change view", Command.SCREEN, 1));
 		form.setCommandListener(this);
 		
 		StringBuffer sb = this.sb = new StringBuffer();
@@ -105,7 +104,9 @@ public class L extends MIDlet implements CommandListener {
 		
 		if (m != -1) {
 			sb.append('\n').append(m != startHeap ? "'''Max heap size''': ": "'''Heap size''': ");
-			if (m >= 1024 * 1024 && m % (1024 * 1024) == 0) {
+			if (m >= 68000000) {
+				sb.append("Unlimited (>64 MB, not testing further)");
+			} else if (m >= 1024 * 1024 && m % (1024 * 1024) == 0) {
 				sb.append(m / 1024 / 1024).append(" MB");
 			} else if (m >= 512 * 1024) {
 				sb.append(m / 1024).append(" KB");
@@ -369,7 +370,7 @@ public class L extends MIDlet implements CommandListener {
 		long m = 0;
 		try {
 			Vector v = new Vector();
-			while (true) {
+			while (m < 68000000) {
 				v.addElement(new byte[102400]);
 				m = Runtime.getRuntime().totalMemory();
 			}
